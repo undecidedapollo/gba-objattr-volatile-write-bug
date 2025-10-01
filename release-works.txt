@@ -1,0 +1,26 @@
+.section .text.write_obj_attr_volatile,"ax",%progbits
+	.globl	write_obj_attr_volatile
+	.p2align	2
+	.type	write_obj_attr_volatile,%function
+	.code	16
+	.thumb_func
+write_obj_attr_volatile:
+	.fnstart
+	.cfi_sections .debug_frame
+	.cfi_startproc
+	ldrh r1, [r0, #4]
+	ldr r2, .LCPI0_0
+	strh r1, [r2]
+	ldrh r1, [r0, #2]
+	ldr r2, .LCPI0_1
+	strh r1, [r2]
+	movs r1, #7
+	lsls r1, r1, #24
+	ldrh r0, [r0]
+	strh r0, [r1]
+	bx lr
+	.p2align	2
+.LCPI0_0:
+	.long	117440516
+.LCPI0_1:
+	.long	117440514

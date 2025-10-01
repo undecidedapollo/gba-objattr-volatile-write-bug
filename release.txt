@@ -1,0 +1,23 @@
+.section .text.write_obj_attr_volatile,"ax",%progbits
+	.globl	write_obj_attr_volatile
+	.p2align	1
+	.type	write_obj_attr_volatile,%function
+	.code	16
+	.thumb_func
+write_obj_attr_volatile:
+	.fnstart
+	.cfi_sections .debug_frame
+	.cfi_startproc
+	.save	{r7, lr}
+	push {r7, lr}
+	.cfi_def_cfa_offset 8
+	.cfi_offset lr, -4
+	.cfi_offset r7, -8
+	movs r1, r0
+	movs r0, #7
+	lsls r0, r0, #24
+	movs r2, #6
+	bl __aeabi_memcpy
+	pop {r7}
+	pop {r0}
+	bx r0
